@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{text-align:center;font-family:sans-serif;background:#8a6d3b;padding:15px}.c{background:#fff8ec;border-radius:25px;padding:20px}button{width:100%;padding:14px;margin:4px 0;border:0;border-radius:20px;background:#8a6d3b;color:#fff;font-size:17px;font-weight:bold}input{width:90%;padding:14px;border:2px solid #8a6d3b;border-radius:20px;font-size:18px;text-align:center}#m{font-size:20px;font-weight:bold;min-height:60px}.b{display:none;background:#fff;border-radius:20px;padding:15px;line-height:2;margin-top:8px}#flowers,#stars{font-size:32px;min-height:60px}.heart{position:fixed;top:-40px;font-size:30px;z-index:99;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh)}}#finger{font-size:90px}.rx{border:3px solid #2a9d8f;border-radius:15px;padding:15px;background:#f0fff9;text-align:right}#noBtn{width:45%;background:#999}#yesBtn{width:45%;background:#ff2e93}</style></head><body><div class="c"><h1>🌸 عالم إيمان 📚</h1><p id="m">إيمان، اختاري ✨</p>
+<button id="loveBtn" style="background:#ff2e93" onclick="grow()">💖 بحبك قدر كده؟</button>
+<button style="background:#2a9d8f" onclick="show('rxBox')">💊 روشتة عبدالقادر</button>
+<button style="background:#e63946" onclick="show('loveQ')">💖 بتحبيني؟</button>
+<button style="background:#ef476f" onclick="rain()">💖🌧️ مطر قلوب</button>
+<button style="background:#ffb703;color:#000" onclick="laugh()">😂 ضحكيني</button>
+<button style="background:#40916c" onclick="show('garden')">🌹 حديقة إيمان</button>
+<button style="background:#2a9d8f" onclick="show('w')">🌹 وردة الشتا</button>
+<button style="background:#c2185b" onclick="show('p')">✍️ القصيدة والأغنية</button>
+<button style="background:#ff2e93" onclick="show('s')">🎁 منو انت؟</button>
+<div id="rxBox" class="b"><div class="rx"><h2 style="text-align:center">💊 روشتة طبية 💊</h2><p><b>المريض:</b> عبدالقادر عمر</p><p><b>الدكتورة:</b> إيمان 🌹</p><p><b>التشخيص:</b> اشتياق حاد، بيزيد في المساء</p><p><b>العلاج:</b><br>💊 حبة واحدة كل مساء<br>😊 وجرعة كاملة من ابتسامة إيمان</p><p><b>ملحوظة:</b> لا يُستبدل الدواء، ولا توجد بدائل</p></div><button style="background:#2a9d8f" onclick="dose()">🎙️ اسمعي النشرة</button><p id="rxTxt" style="font-weight:bold"></p></div>
+<div id="loveQ" class="b"><h2>💖 بتحبيني يا إيمان؟</h2><button id="yesBtn" onclick="yesLove()">أيوه 💖</button><button id="noBtn" onclick="escapeNo()">لا 😄</button><p id="yesTxt" style="font-weight:bold"></p></div>
+<div id="garden" class="b"><h2>🌹 حديقة إيمان</h2><p id="flowers"></p><button style="background:#40916c" onclick="plant()">🌱 ازرعي وردة</button></div>
+<div id="w" class="b"><h2>🌹 وردة الشتا</h2><p>في الشتا وردة، اسمها إيمان<br>تفتح بهدوء، وتملأ المكان<br>وفي الربيع هي أجمل وردة<br>رقتها نسمة، وحضورها أمان<br>مكانها فاضي قدام الصيدلية<br>والورد غايب، والبرد بان</p></div>
+<div id="p" class="b"><h2>✍️ في عيونك</h2><p>فِي عُيُونِكِ أَرَى الحَيَاةَ الجَمِيلَةْ<br>تُشْرِقُ فِي لَيْلِ المَسَا وَالطَّوِيلَةْ<br>إِيمَانُ.. يَا وَحْيَ القَصِيدِ وَنَبْعَهُ<br>وَيَا أَجْمَلَ المَعَانِي النَّبِيلَةْ</p><h2>🎤 نور المسا</h2><p>يا نور المسا يا راحة البال<br>يا فكرة جميلة فوق كل خيال</p></div>
+<div id="s" class="b"><h2>🎉 مفاجأة 🎉</h2><p>أنا <b>عبدالقادر عمر</b> 💖</p></div></div>
+<script>
+function say(t){document.getElementById("m").innerText=t;}
+function show(i){document.getElementById(i).style.display="block";}
+var n=0;
+function dose(){n=n+1;var t="";if(n==1)t="🎙️ عاجل: وصل عبدالقادر عمر إلى الصيدلية في المساء كعادته";if(n==2)t="🎙️ جاء ليأخذ حبة من الحبوب";if(n==3)t="🎙️ لكن الهدف الحقيقي جرعة كاملة من ابتسامة إيمان 😊";if(n==4)t="🎙️ ولوحظ تحسن فوري فور رؤيتها 💖";if(n>=5){t="🎙️ الأطباء يؤكدون: لا علاج له إلا ابتسامة إيمان 🌹";n=0;}document.getElementById("rxTxt").innerText=t;say(t);}
+function escapeNo(){document.getElementById("noBtn").style.transform="translate(80px,40px)";say("لا ما بتتداس 😂 جربي أيوه");}
+function yesLove(){document.getElementById("yesTxt").innerText="كنت عارف 💖 وأنا بحبك أكتر يا إيمان 🌹";rain();}
+function laugh(){say("😂 انتي صيدلية؟ لأنك دواي 💊💖");}
+function rain(){say("مطر قلوب ليك يا إيمان 💖");for(var i=0;i<30;i++){var s=document.createElement("span");s.className="heart";s.innerText="💖";s.style.left=Math.random()*95+"vw";document.body.appendChild(s);}}
+var fl=0;function plant(){fl=fl+1;document.getElementById("flowers").innerText=document.getElementById("flowers").innerText+"🌹";say("وردة رقم "+fl+" ليك يا إيمان 🌹");}
+var lc=0;function grow(){lc=lc+1;var b=document.getElementById("loveBtn");b.style.fontSize=(17+lc*5)+"px";say("أكتر من كده يا إيمان 💖");}
+</script></body></html>
+<div style="background:#fff8ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>📖 رواية وردة الصيدلية</h1>
+<p id="story" style="font-size:19px;line-height:2">في مساء بارد، دخل عبدالقادر الصيدلية، ما كان عيان، كان مشتاق...</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#5c3d2e;color:#fff;font-size:17px;font-weight:bold" onclick="nextCh()">📖 الفصل البعدو</button>
+<h1>🧠 فلسفة إيمان</h1>
+<p id="phil" style="font-size:19px;line-height:2">دوسي الزر يا إيمان</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#222;color:#fff;font-size:17px;font-weight:bold" onclick="nextPh()">🧠 سؤال فلسفي</button>
+</div>
+<script>
+var ch=0;
+function nextCh(){ch=ch+1;var t="";
+if(ch==1)t="الفصل الأول: قال ليها عايز حبة، وهي ابتسمت، فنسى هو جاي ليه أصلا 💊😊";
+if(ch==2)t="الفصل التاني: كل مساء بقى يجي، الحبة بقت عذر، وابتسامتها بقت هي الدواء الحقيقي 🌹";
+if(ch==3)t="الفصل التالت: سألتو انت بتتعالج من شنو؟ قال ليها من يوم ما فيهو انتي 💖";
+if(ch==4)t="الفصل الرابع: مكانها فاضي قدام الصيدلية، والورد غايب، فعرف إنو الشتا ما برد، الشتا غيابها ❄️";
+if(ch>=5){t="الفصل الأخير: ولسه الرواية ما خلصت، لأنو كل يوم بيشوفها بيبدأ فصل جديد 📚💖";ch=0;}
+document.getElementById("story").innerText=t;}
+var ph=0;
+function nextPh(){ph=ph+1;var t="";
+if(ph==1)t="🧠 لو الإنسان بيتعالج بالدواء، ليه ابتسامة واحدة بتعالج قلب كامل؟";
+if(ph==2)t="🧠 هل نحن بنختار البنحبهم، ولا القلب بيختار قبلنا؟";
+if(ph==3)t="🧠 لو الزمن وقف لحظة، حتختاري تعيشيها مع منو يا إيمان؟";
+if(ph==4)t="🧠 الكتاب بيخلص، لكن ليه في ناس كل ما تقراهم تلقى معنى جديد؟";
+if(ph>=5){t="🧠 أجمل فلسفة: إنك تكوني وردة شتا، وتدفي قلب زول في عز البرد 🌹";ph=0;}
+document.getElementById("phil").innerText=t;}
+</script></body></html><div style="background:#fff;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>📖 الرواية - الجزء التاني</h1>
+<p id="story2" style="font-size:19px;line-height:2">رجع عبدالقادر تاني يوم، ولقى إيمان ماسكة كتاب...</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#9d4edd;color:#fff;font-size:17px;font-weight:bold" onclick="nextCh2()">📖 كملي الرواية</button>
+<h1>🧠 فلسفة عميقة</h1>
+<p id="phil2" style="font-size:19px;line-height:2">سؤال ليك يا إيمان</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#1d3557;color:#fff;font-size:17px;font-weight:bold" onclick="nextPh2()">🧠 فكري معاي</button>
+</div>
+<script>
+var c2=0;
+function nextCh2(){c2=c2+1;var t="";
+if(c2==1)t="سألها بتقري في شنو؟ قالت ليهو فلسفة، قال ليها أنا عندي سؤال واحد شاغلني من زمان 🧠";
+if(c2==2)t="قالت ليهو اسأل، قال ليها ليه كل الطرق بتوديني للصيدلية دي بالذات؟ 😊";
+if(c2==3)t="ضحكت وقالت ليهو يمكن عشان دواك هنا، قال ليها أي والله، دواي واقف قدامي 🌹💊";
+if(c2==4)t="سكتت إيمان، وعيونها قالت كلام الكتب كلها ما قدرت تقولو 💖";
+if(c2>=5){t="ومن اليوم داك، بقت الصيدلية مكتبة، وبقى المساء موعد، وبقت هي أجمل فصل 📚✨";c2=0;}
+document.getElementById("story2").innerText=t;}
+var p2=0;
+function nextPh2(){p2=p2+1;var t="";
+if(p2==1)t="🧠 أفلاطون قال الحب بحث عن النص الناقص، تفتكري لقينا نصنا يا إيمان؟";
+if(p2==2)t="🧠 لو العقل بيقول امشي، والقلب بيقول اقعد، نسمع كلام منو؟";
+if(p2==3)t="🧠 هل الإنسان حر، ولا في عيون بتسجنو وهو مبسوط؟";
+if(p2==4)t="🧠 ما معنى الوجود، لو ما في زول يبتسم ليك في آخر اليوم؟";
+if(p2>=5){t="🧠 خلاصة الفلسفة كلها: إيمان هي السؤال، وهي الإجابة 🌹";p2=0;}
+document.getElementById("phil2").innerText=t;}
+</script></body></html><div style="background:#fff8ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🎙️ نشرة أخبار الحب</h1>
+<p id="news" style="font-size:19px;line-height:2">عاجل...</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="newsFn()">🎙️ الخبر البعدو</button>
+<h1>🏥 كشف طبي</h1>
+<p id="doc" style="font-size:19px;line-height:2">دوس قلبك يا عبدالقادر</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#2a9d8f;color:#fff;font-weight:bold" onclick="docFn()">💖 اكشف علي</button>
+<h1>📚 مكتبة سرية</h1>
+<p id="lib2" style="font-size:19px;line-height:2">اختاري كتاب يا إيمان</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#5c3d2e;color:#fff;font-weight:bold" onclick="libFn()">📖 افتحي كتاب</button>
+</div>
+<script>
+var nn=0;function newsFn(){nn=nn+1;var t="";
+if(nn==1)t="🎙️ عاجل: إيمان ضحكت، وارتفعت سعادة عبدالقادر بنسبة مية في المية";
+if(nn==2)t="🎙️ وردنا الآن: عبدالقادر في طريقه للصيدلية، والسبب معروف للجميع 💊";
+if(nn==3)t="🎙️ خبر عاجل: وردة الشتا ظهرت، وانتهى البرد رسميا 🌹";
+if(nn>=4){t="🎙️ آخر خبر: الحب مستمر، ولا توجد نية للتوقف 💖";nn=0;}
+document.getElementById("news").innerText=t;}
+var dd=0;function docFn(){dd=dd+1;var t="";
+if(dd==1)t="🏥 النبض: سريع، السبب شاف إيمان 💓";
+if(dd==2)t="🏥 الحرارة: طبيعية، بس القلب مولع 🔥";
+if(dd==3)t="🏥 التشخيص: اشتياق مزمن، العلاج ابتسامة إيمان 😊";
+if(dd>=4){t="🏥 النتيجة: ما في علاج، وحالتك حلوة كده 💖";dd=0;}
+document.getElementById("doc").innerText=t;}
+var ll=0;function libFn(){ll=ll+1;var t="";
+if(ll==1)t="📖 كتاب الفلسفة: أجمل سؤال هو ليه ضحكتك بتغير يومي؟";
+if(ll==2)t="📖 كتاب الشعر: إيمان يا وحي القصيد ونبعه ✍️";
+if(ll==3)t="📖 كتاب الحب: انتي الكتاب الما داير أخلصو أبدا 💖";
+if(ll>=4){t="📖 كتاب سري: الصفحة الأخيرة مكتوب فيها بحبك يا إيمان 🌹";ll=0;}
+document.getElementById("lib2").innerText=t;}
+</script></body></html><div style="background:#fff;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🌙 رسالة المساء</h1>
+<p id="night" style="font-size:19px;line-height:2">دوسي الزر يا إيمان</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#1d3557;color:#fff;font-weight:bold" onclick="nightFn()">🌙 رسالة الليلة</button>
+<h1>🎲 حظك الليلة</h1>
+<p id="luck" style="font-size:19px;line-height:2">جربي حظك</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#fb8500;color:#fff;font-weight:bold" onclick="luckFn()">🎲 دوسي</button>
+<h1>✍️ اكتبي اسمك</h1>
+<input id="nm" placeholder="اكتبي اسمك هنا" style="width:90%;padding:14px;border:2px solid #ff2e93;border-radius:20px;font-size:18px;text-align:center">
+<p id="poem" style="font-size:19px;line-height:2"></p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#ff2e93;color:#fff;font-weight:bold" onclick="poemFn()">💖 اكتب لي شعر</button>
+</div>
+<script>
+var nt=0;function nightFn(){nt=nt+1;var t="";
+if(nt==1)t="🌙 مساء الخير يا إيمان، جيت آخد حبتي وجرعة ابتسامتك 💊😊";
+if(nt==2)t="🌙 الليلة القمر سألني عنك، قلت ليهو هي أجمل منك 🌹";
+if(nt==3)t="🌙 قبل ما تنومي، افتكري في زول بيفكر فيك هسي 💖";
+if(nt>=4){t="🌙 تصبحي على حب يا وردة الشتا ✨";nt=0;}
+document.getElementById("night").innerText=t;}
+function luckFn(){var r=Math.floor(Math.random()*4);var t="";
+if(r==0)t="🎲 حظك الليلة: ضحكة من إيمان 😊";
+if(r==1)t="🎲 حظك الليلة: تشوفها في المساء 🌙💊";
+if(r==2)t="🎲 حظك الليلة: كلمة حلوة منها 💖";
+if(r==3)t="🎲 حظك الليلة: قلبك يدق شديد 💓";
+document.getElementById("luck").innerText=t;}
+function poemFn(){var v=document.getElementById("nm").value;
+if(v==""){document.getElementById("poem").innerText="اكتبي اسمك أول 😄";return;}
+document.getElementById("poem").innerText="يا "+v+" يا أجمل وردة، ضحكتك دواء وقلبك حكاية 🌹💖";}
+</script></body></html><div style="background:#fff8ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🚪 باب الصيدلية</h1>
+<p id="doorTxt" style="font-size:19px;line-height:2">الباب مقفول، دوس عليهو يا عبدالقادر</p>
+<div id="door" onclick="doorFn()" style="font-size:110px;cursor:pointer">🚪</div>
+<p style="font-weight:bold">💊 صيدلية إيمان 🌹</p>
+</div>
+<script>
+var dr=0;
+function doorFn(){dr=dr+1;var t="";var e="🚪";
+if(dr==1){t="🔔 رن الجرس... في زول جاي في المساء";e="🚪";}
+if(dr==2){t="👀 إيمان شافتك من ورا الباب وابتسمت 😊";e="🚪✨";}
+if(dr==3){t="🚪 الباب اتفتح... أهلا بيك يا عبدالقادر 💖";e="💊🌹";}
+if(dr==4){t="💊 جيت تاخد حبتك؟ ولا جيت تاخد جرعة ابتسامة؟ 😄";e="😊💖";}
+if(dr>=5){t="🌹 ادخل، مكانك محفوظ، وقلبك معروف هنا";e="💖🌹💊";dr=0;}
+document.getElementById("doorTxt").innerText=t;
+document.getElementById("door").innerText=e;}
+</script></body></html><div style="background:#fff8ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>☕ كباية قهوة</h1>
+<p id="coffee" style="font-size:19px;line-height:2">دوسي الكباية يا إيمان</p>
+<div onclick="coffeeFn()" style="font-size:90px;cursor:pointer">☕</div>
+<h1>🌧️ مطر الشتا</h1>
+<p id="rain2" style="font-size:32px;line-height:1.6">🌹</p>
+<p id="rainTxt" style="font-size:19px;font-weight:bold">دوسي المطر</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#457b9d;color:#fff;font-weight:bold" onclick="rainFn()">🌧️ نزلي المطر</button>
+<h1>🎁 صندوق مفاجآت</h1>
+<p id="gift2" style="font-size:19px;line-height:2">افتحي الصندوق</p>
+<div onclick="giftFn()" style="font-size:90px;cursor:pointer">🎁</div>
+</div>
+<script>
+var cf=0;function coffeeFn(){cf=cf+1;var t="";
+if(cf==1)t="☕ البخار كتب: صباحك حلو يا إيمان";
+if(cf==2)t="☕ القهوة مرة، بس ضحكتك بتحليها 😊";
+if(cf==3)t="☕ كباية تانية؟ ولا جرعة ابتسامة؟ 💊";
+if(cf>=4){t="☕ آخر رشفة مكتوب فيها بحبك 💖";cf=0;}
+document.getElementById("coffee").innerText=t;}
+var rn=0;function rainFn(){rn=rn+1;
+document.getElementById("rain2").innerText=document.getElementById("rain2").innerText+"💧";
+var t="🌧️ المطر نازل والوردة بتفتح 🌹";
+if(rn>=8)t="🌹 وردة الشتا فتحت خلاص، دي انتي يا إيمان 💖";
+document.getElementById("rainTxt").innerText=t;}
+function giftFn(){var r=Math.floor(Math.random()*4);var t="";
+if(r==0)t="🎁 لقيتي وردة، بس انتي أجمل منها 🌹";
+if(r==1)t="🎁 لقيتي حضن كبير 🤗💖";
+if(r==2)t="🎁 لقيتي قصيدة مكتوبة عشانك ✍️";
+if(r==3)t="🎁 لقيتي قلب عبدالقادر، خليهو معاك 💖";
+document.getElementById("gift2").innerText=t;}
+</script></body></html><div style="background:#fff8ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🎤 كلام بصوت</h1>
+<p style="font-size:19px">دوسي واسمعي يا إيمان</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="voiceFn()">🎤 اسمعي</button>
+<h1>⏰ ساعة الشوق</h1>
+<p id="shawq" style="font-size:22px;font-weight:bold">0 ثانية شوق</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#fb8500;color:#fff;font-weight:bold" onclick="shawqFn()">⏰ شغلي العداد</button>
+<h1>🎂 كيكة عيد ميلاد</h1>
+<p id="cakeTxt" style="font-size:19px;line-height:2">دوسي الشمعة واتمني أمنية</p>
+<div id="cake" onclick="cakeFn()" style="font-size:90px;cursor:pointer">🎂🕯️</div>
+</div>
+<script>
+function voiceFn(){var u=new SpeechSynthesisUtterance("بحبك يا إيمان، يا وردة الشتا");u.lang="ar-SA";speechSynthesis.speak(u);}
+var sh=0,shOn=0;
+function shawqFn(){if(shOn==1)return;shOn=1;
+setInterval(function(){sh=sh+1;document.getElementById("shawq").innerText=sh+" ثانية شوق ليك يا إيمان 💖";},1000);}
+var ck=0;function cakeFn(){ck=ck+1;
+if(ck==1){document.getElementById("cake").innerText="🎂";document.getElementById("cakeTxt").innerText="طفيتي الشمعة 🎉 أمنيتك حتتحقق يا إيمان";}
+if(ck>=2){document.getElementById("cake").innerText="🎂🕯️";document.getElementById("cakeTxt").innerText="ولعنا الشمعة تاني، اتمني أمنية تانية ✨";ck=0;}}
+</script></body></html><div style="background:#fff;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🚶 مشوار المساء</h1>
+<p id="walk" style="font-size:32px;line-height:1.8">🏠</p>
+<p id="walkTxt" style="font-size:19px;font-weight:bold">عبدالقادر طالع من البيت</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#2a9d8f;color:#fff;font-weight:bold" onclick="walkFn()">🚶 امشي خطوة</button>
+<h1>🔮 كورة سحرية</h1>
+<p id="ball" style="font-size:19px;line-height:2">اسألي في قلبك ودوسي الكورة</p>
+<div onclick="ballFn()" style="font-size:90px;cursor:pointer">🔮</div>
+<h1>💍 سؤال كبير</h1>
+<p style="font-size:22px;font-weight:bold;line-height:1.8">بتحبيني يا إيمان؟ 💖</p>
+<p id="bigQ" style="font-size:19px;font-weight:bold"></p>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="yesFn()">أيوه 💖</button>
+<button id="noBtn" style="width:45%;padding:14px;border:0;border-radius:20px;background:#adb5bd;color:#000;font-weight:bold" onclick="noFn()">لا 🙈</button>
+</div>
+<script>
+var wk=0;function walkFn(){wk=wk+1;var t="";
+document.getElementById("walk").innerText=document.getElementById("walk").innerText+"👣";
+if(wk==1)t="🚶 ماشي في الشارع وقلبو بيدق";
+if(wk==2)t="🚶 قرب من الصيدلية 💊";
+if(wk==3)t="💊 وصل الصيدلية، شاف إيمان وابتسم 😊";
+if(wk>=4){t="💖 قال: مساء الخير يا وردة الشتا 🌹";wk=0;document.getElementById("walk").innerText="🏠";}
+document.getElementById("walkTxt").innerText=t;}
+function ballFn(){var r=Math.floor(Math.random()*4);var t="";
+if(r==0)t="🔮 الكورة قالت: أيوه أكيد 💖";
+if(r==1)t="🔮 الكورة قالت: عبدالقادر بحبك شديد";
+if(r==2)t="🔮 الكورة قالت: قريب حتشوفي مفاجأة 🎁";
+if(r==3)t="🔮 الكورة قالت: ابتسامتك هي الدواء 💊";
+document.getElementById("ball").innerText=t;}
+var no=0;function noFn(){no=no+1;
+document.getElementById("noBtn").innerText="متأكدة؟ 🙈";
+if(no==2)document.getElementById("noBtn").innerText="فكري تاني 😢";
+if(no>=3){document.getElementById("noBtn").style.display="none";document.getElementById("bigQ").innerText="زر لا هرب 😂 ما في غير أيوه 💖";}}
+function yesFn(){document.getElementById("bigQ").innerText="🎉 أيوه! وأنا بحبك أكتر يا إيمان 💖💖💖";}
+</script></body></html><div style="background:#111;border-radius:25px;padding:20px;margin-top:15px;text-align:center;color:#fff">
+<h1>🎵 بيانو الحب</h1>
+<p style="font-size:18px">دوسي المفاتيح بالترتيب يا إيمان</p>
+<p id="pianoWord" style="font-size:55px;font-weight:bold;color:#ffd166;min-height:70px"></p>
+<p id="pianoTxt" style="font-size:19px;font-weight:bold">🎹 ابدي من الشمال</p>
+<div>
+<button onclick="pianoFn(262,'إ')" style="width:18%;height:150px;border:0;border-radius:0 0 15px 15px;background:#fff;font-size:30px;font-weight:bold">إ</button>
+<button onclick="pianoFn(294,'ي')" style="width:18%;height:150px;border:0;border-radius:0 0 15px 15px;background:#ffe5ec;font-size:30px;font-weight:bold">ي</button>
+<button onclick="pianoFn(330,'م')" style="width:18%;height:150px;border:0;border-radius:0 0 15px 15px;background:#fff;font-size:30px;font-weight:bold">م</button>
+<button onclick="pianoFn(349,'ا')" style="width:18%;height:150px;border:0;border-radius:0 0 15px 15px;background:#ffe5ec;font-size:30px;font-weight:bold">ا</button>
+<button onclick="pianoFn(392,'ن')" style="width:18%;height:150px;border:0;border-radius:0 0 15px 15px;background:#fff;font-size:30px;font-weight:bold">ن</button>
+</div>
+<button onclick="pianoReset()" style="margin-top:15px;width:100%;padding:12px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold">🔄 من الأول</button>
+</div>
+<script>
+var pw="";
+function pianoFn(f,ch){
+var a=new (window.AudioContext||window.webkitAudioContext)();
+var o=a.createOscillator();var g=a.createGain();
+o.frequency.value=f;o.type="sine";o.connect(g);g.connect(a.destination);
+g.gain.setValueAtTime(0.5,a.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+1);
+o.start();o.stop(a.currentTime+1);
+pw=pw+ch;
+document.getElementById("pianoWord").innerText=pw;
+if(pw=="إيمان")document.getElementById("pianoTxt").innerText="🎉 عزفتي اسمك يا إيمان، أحلى لحن 💖";
+else document.getElementById("pianoTxt").innerText="🎵 كملي... "+pw;
+}
+function pianoReset(){pw="";document.getElementById("pianoWord").innerText="";document.getElementById("pianoTxt").innerText="🎹 ابدي من الشمال";}
+</script></body></html><div style="background:#fff3d6;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🍯 برطمان العسل</h1>
+<p id="honey" style="font-size:20px;line-height:2;font-weight:bold">افتحي البرطمان يا إيمان</p>
+<div id="jar" onclick="honeyFn()" style="font-size:100px;cursor:pointer">🍯</div>
+<p style="font-size:16px">كل دوسة كلمة أحلى من العسل</p>
+</div>
+<script>
+var hn=0;function honeyFn(){hn=hn+1;var t="";
+if(hn==1)t="🍯 أول معلقة: انتي حلوة شديد يا إيمان";
+if(hn==2)t="🍯 تاني معلقة: ضحكتك أحلى من العسل 😊";
+if(hn==3)t="🍯 تالت معلقة: كلامك بيشفي القلب 💊";
+if(hn==4)t="🍯 رابع معلقة: وردة الشتا وعسلها انتي 🌹";
+if(hn>=5){t="🍯 البرطمان فضي، بس حبي ليك ما بيخلص 💖";hn=0;}
+document.getElementById("honey").innerText=t;
+document.getElementById("jar").innerText="🍯💛";
+setTimeout(function(){document.getElementById("jar").innerText="🍯";},600);}
+</script></body></html><div style="background:#e0fbfc;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🔍 تحقيق صغير</h1>
+<p style="font-size:22px;font-weight:bold;line-height:1.9">أكيد انتي الاخترتي اسم<br>موريشيوس دا للصيدلية؟ 🏝️💊</p>
+<p id="maur" style="font-size:20px;line-height:2;font-weight:bold">جاوبي بصراحة يا إيمان 🙈</p>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#2a9d8f;color:#fff;font-weight:bold" onclick="maurYes()">أيوه أنا 🙈</button>
+<button id="maurNo" style="width:45%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="maurNoFn()">لا ما أنا 😂</button>
+</div>
+<script>
+function maurYes(){document.getElementById("maur").innerText="كنت عارف 😂🏝️ ذوقك حلو، موريشيوس جزيرة وانتي وردتها 🌹💖";}
+var mn=0;function maurNoFn(){mn=mn+1;var t="";
+if(mn==1)t="ما تكذبي 🙈 الاسم حلو زيك، أكيد منك";
+if(mn==2)t="طيب منو؟ ما في زول ذوقو حلو كدا غيرك 😂";
+if(mn>=3){t="خلاص اعترفتي بسكاتك 😂 انتي الاخترتيهو يا إيمان 🏝️💖";document.getElementById("maurNo").style.display="none";}
+document.getElementById("maur").innerText=t;}
+</script></body></html><div style="background:#e0fbfc;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🌴 نخلة الجزيرة</h1>
+<p id="palm" style="font-size:20px;line-height:2;font-weight:bold">هزي النخلة يا إيمان</p>
+<div onclick="palmFn()" style="font-size:100px;cursor:pointer">🌴</div>
+<h1>⛵ مركب موريشيوس</h1>
+<p id="boat" style="font-size:35px;line-height:1.8">⛵🌊🌊🌊🏝️</p>
+<p id="boatTxt" style="font-size:20px;font-weight:bold">المركب ماشي ليك</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#0077b6;color:#fff;font-weight:bold" onclick="boatFn()">⛵ امشي يا مركب</button>
+<h1>🏖️ رمل الشاطئ</h1>
+<p id="sand" style="font-size:28px;line-height:2;font-weight:bold">🏖️🏖️🏖️</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#e9c46a;color:#000;font-weight:bold" onclick="sandFn()">✍️ اكتب على الرمل</button>
+</div>
+<script>
+var pl=0;function palmFn(){pl=pl+1;var t="";
+if(pl==1)t="🌴 وقع جوز هند 🥥 مكتوب عليهو بحبك";
+if(pl==2)t="🌴 وقعت وردة 🌹 دي من نخلة موريشيوس ليك";
+if(pl>=3){t="🌴 النخلة قالت: إيمان وردة الجزيرة 🏝️💖";pl=0;}
+document.getElementById("palm").innerText=t;}
+var bt=0;function boatFn(){bt=bt+1;var t="";
+if(bt==1){document.getElementById("boat").innerText="🌊⛵🌊🌊🏝️";t="⛵ قرب شوية";}
+if(bt==2){document.getElementById("boat").innerText="🌊🌊⛵🌊🏝️";t="⛵ شايف الجزيرة خلاص";}
+if(bt==3){document.getElementById("boat").innerText="🌊🌊🌊⛵🏝️";t="🏝️ وصل موريشيوس، وين إيمان؟";}
+if(bt>=4){document.getElementById("boat").innerText="⛵🌊🌊🌊🏝️";t="💖 لقاها، دي وردة الجزيرة 🌹";bt=0;}
+document.getElementById("boatTxt").innerText=t;}
+var sd=0;function sandFn(){sd=sd+1;var t="";
+if(sd==1)t="🏖️ إ";
+if(sd==2)t="🏖️ إ ي";
+if(sd==3)t="🏖️ إ ي م";
+if(sd==4)t="🏖️ إ ي م ا";
+if(sd>=5){t="💖 إيمان 💖";sd=0;}
+document.getElementById("sand").innerText=t;}
+</script></body></html><div style="background:#1d3557;border-radius:25px;padding:20px;margin-top:15px;text-align:center;color:#fff">
+<h1>🌙 اتفاق المساء</h1>
+<p style="font-size:20px;line-height:2">بالنهار انتي شغالة في صيدلية موريشيوس 💊<br>بس في المساء... اتفقنا نمشي مكان برا الصيدلية، محل كلاسيكي ✨<br>اتذكرتي يا إيمان؟ 🙈</p>
+<p id="agree" style="font-size:20px;line-height:2;font-weight:bold;color:#ffd166">جاوبي...</p>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="agreeYes()">أيوه اتذكرت 💖</button>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#fff;color:#000;font-weight:bold" onclick="agreeNo()">نسيت 🙈</button>
+<p style="font-size:22px;font-weight:bold;margin-top:20px">📱 رقمي: 0960150146</p>
+<a href="tel:+249960150146" style="display:block;padding:14px;border-radius:20px;background:#2a9d8f;color:#fff;font-weight:bold;text-decoration:none;margin-top:10px">📞 اتصلي بي</a>
+<a href="https://wa.me/249960150146?text=اتذكرت اتفاق المساء يا عبدالقادر" style="display:block;padding:14px;border-radius:20px;background:#25d366;color:#fff;font-weight:bold;text-decoration:none;margin-top:10px">💬 واتساب عبدالقادر</a>
+</div>
+<script>
+function agreeYes(){document.getElementById("agree").innerText="🎉 أيوه كدا، جهزي نفسك للمحل الكلاسيكي في المساء ✨💖";}
+var ag=0;function agreeNo(){ag=ag+1;var t="";
+if(ag==1)t="نسيتي؟ 🙈 محل كلاسيكي برا الصيدلية، اتذكري";
+if(ag>=2)t="خلاص أنا بذكرك كل مساء لحد ما نمشي 😂💖 اتصلي بي 0960150146";
+document.getElementById("agree").innerText=t;}
+</script></body></html><div style="background:#fff0f3;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🇹🇷 المحل التركي</h1>
+<p style="font-size:21px;line-height:2;font-weight:bold">اتفقنا نمشي التركي في المساء ✨<br>انتي نور... وأنا مهند 🙈<br>انتي سلمى... وأنا عمر 💖</p>
+<p id="turk" style="font-size:20px;line-height:2;font-weight:bold">اختاري نحنا منو الليلة؟</p>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="noorFn()">نور ومهند 💖</button>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#7209b7;color:#fff;font-weight:bold" onclick="salmaFn()">سلمى وعمر 💖</button>
+</div>
+<script>
+function noorFn(){document.getElementById("turk").innerText="✨ خلاص الليلة انتي نور يا إيمان، وأنا مهندك، نتلاقى في التركي 🇹🇷💖";}
+function salmaFn(){document.getElementById("turk").innerText="💖 وانتي سلمى قلبي، وأنا عمرك، التركي بيستنانا في المساء ✨";}
+</script></body></html><div style="background:#fff8ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🎬 زي الأفلام</h1>
+<p style="font-size:21px;line-height:2;font-weight:bold">قلت ليك نحنا زي عادل إمام ويسرا 🎬<br>قلتي لي: أنا شاهدت فيلم التجربة الدنماركية 😂</p>
+<p id="film" style="font-size:20px;line-height:2;font-weight:bold">طيب نحنا فيلمنا اسمو شنو يا إيمان؟</p>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#fb8500;color:#fff;font-weight:bold" onclick="film1()">التجربة الموريشيوسية 🏝️</button>
+<button style="width:45%;padding:14px;border:0;border-radius:20px;background:#e63946;color:#fff;font-weight:bold" onclick="film2()">تجربة التركي 🇹🇷</button>
+</div>
+<script>
+function film1(){document.getElementById("film").innerText="🏝️😂 التجربة الموريشيوسية، بطولة إيمان وعبدالقادر، في صيدلية موريشيوس 💊💖";}
+function film2(){document.getElementById("film").innerText="🇹🇷😂 تجربة التركي، نور ومهند في المساء، قريباً... ✨💖";}
+</script></body></html><div style="background:#fff;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🪞 مراية إيمان</h1>
+<p id="mirror" style="font-size:20px;line-height:2;font-weight:bold">دوسي المراية وشوفي أجمل واحدة</p>
+<div onclick="mirrorFn()" style="font-size:100px;cursor:pointer">🪞</div>
+<h1>🎡 عجلة الحظ</h1>
+<p id="wheel" style="font-size:20px;line-height:2;font-weight:bold">لفي العجلة يا إيمان</p>
+<div id="wheelIcon" onclick="wheelFn()" style="font-size:100px;cursor:pointer">🎡</div>
+<h1>📻 راديو قديم</h1>
+<p id="radio" style="font-size:20px;line-height:2;font-weight:bold">دوري الراديو واسمعي</p>
+<div onclick="radioFn()" style="font-size:100px;cursor:pointer">📻</div>
+</div>
+<script>
+var mr=0;function mirrorFn(){mr=mr+1;var t="";
+if(mr==1)t="🪞 المراية قالت: أجمل واحدة هي إيمان 😊";
+if(mr==2)t="🪞 المراية قالت: وردة الشتا ما عندها منافس 🌹";
+if(mr>=3){t="🪞 المراية اتكسرت من جمالك 😂💖";mr=0;}
+document.getElementById("mirror").innerText=t;}
+function wheelFn(){var r=Math.floor(Math.random()*4);var t="";
+document.getElementById("wheelIcon").innerText="🎡✨";
+if(r==0)t="🎡 جائزتك: حضن كبير 🤗";
+if(r==1)t="🎡 جائزتك: مشوار التركي 🇹🇷";
+if(r==2)t="🎡 جائزتك: وردة من عبدالقادر 🌹";
+if(r==3)t="🎡 جائزتك الكبيرة: قلب عبدالقادر 💖";
+setTimeout(function(){document.getElementById("wheel").innerText=t;document.getElementById("wheelIcon").innerText="🎡";},800);}
+var rd=0;function radioFn(){rd=rd+1;var t="";
+if(rd==1)t="📻 هنا إذاعة موريشيوس... بنهدي الأغنية دي لإيمان 🎵";
+if(rd==2)t="📻 خبر عاجل: عبدالقادر مشتاق لإيمان شديد 💖";
+if(rd>=3){t="📻 آخر إذاعة: بحبك يا إيمان، انتهى البث 📻💖";rd=0;}
+document.getElementById("radio").innerText=t;
+var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";speechSynthesis.speak(u);}
+</script></body></html><div style="background:#fff0f3;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🍦 آيس كريم إيمان</h1>
+<p id="ice" style="font-size:20px;line-height:2;font-weight:bold">اختاري نكهة يا إيمان</p>
+<button style="width:30%;padding:14px;border:0;border-radius:20px;background:#ff8fab;color:#fff;font-weight:bold" onclick="iceFn(1)">🍓 فراولة</button>
+<button style="width:30%;padding:14px;border:0;border-radius:20px;background:#6f1d1b;color:#fff;font-weight:bold" onclick="iceFn(2)">🍫 شوكولاتة</button>
+<button style="width:30%;padding:14px;border:0;border-radius:20px;background:#e9c46a;color:#000;font-weight:bold" onclick="iceFn(3)">🥭 مانجو</button>
+<h1>🎭 مسرح إيمان</h1>
+<p id="stage" style="font-size:35px;line-height:1.8">🎭🎭🎭</p>
+<p id="stageTxt" style="font-size:20px;font-weight:bold">الستارة مقفولة...</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#7209b7;color:#fff;font-weight:bold" onclick="stageFn()">🎭 افتحي الستارة</button>
+</div>
+<script>
+function iceFn(n){var t="";
+if(n==1)t="🍓 فراولة حمرا زي خدودك يا إيمان 🙈";
+if(n==2)t="🍫 شوكولاتة حلوة، بس انتي أحلى";
+if(n==3)t="🥭 مانجو صفرا زي شمس ضحكتك ☀️";
+document.getElementById("ice").innerText=t;}
+var st=0;function stageFn(){st=st+1;
+if(st==1){document.getElementById("stage").innerText="✨🌹✨";document.getElementById("stageTxt").innerText="🎉 طلعت النجمة إيمان، الجمهور صفق 👏💖";}
+if(st>=2){document.getElementById("stage").innerText="🎭🎭🎭";document.getElementById("stageTxt").innerText="الستارة قفلت، افتحيها تاني";st=0;}}
+</script></body></html><div style="background:#e0fbfc;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>📍 صيدلية موريشيوس</h1>
+<p style="font-size:21px;line-height:2;font-weight:bold">في سوق السامراب 🏝️💊<br>وهناك بتشتغل إيمان بنت الصادق 🌹</p>
+<p id="sadiq" style="font-size:20px;line-height:2;font-weight:bold">دوسي وشوفي الكلام عن أبوها</p>
+<div onclick="sadiqFn()" style="font-size:90px;cursor:pointer">💊</div>
+</div>
+<script>
+var sdq=0;function sadiqFn(){sdq=sdq+1;var t="";
+if(sdq==1)t="💖 أبوها اسمو الصادق، وهو محبوب عند الناس كلهم";
+if(sdq==2)t="🌹 ما غريبة، البت الطيبة أبوها طيب ومحبوب";
+if(sdq==3)t="📍 سوق السامراب كلو بعرف الصادق وبحبو، وبيعرف إيمان وردتو 🌹";
+if(sdq>=4){t="💖 ربنا يخلي ليك أبوك الصادق يا إيمان، ويخليك ليهو 🤲";sdq=0;}
+document.getElementById("sadiq").innerText=t;}
+</script></body></html><div style="background:#111;border-radius:25px;padding:20px;margin-top:15px;text-align:center;color:#fff">
+<h1>🌌 جاذبية أينشتاين</h1>
+<p style="font-size:20px;line-height:2">كنا بنتكلم دايماً عن الأنوثة، وعن أينشتاين والجاذبية ✨<br>ويوم جيتي بقربي... وحسيت بالجاذبية الحقيقية</p>
+<p id="grav" style="font-size:20px;line-height:2;font-weight:bold;color:#ffd166">دوسي الكوكب يا إيمان</p>
+<div onclick="gravFn()" style="font-size:100px;cursor:pointer">🪐</div>
+</div>
+<script>
+var gv=0;function gravFn(){gv=gv+1;var t="";
+if(gv==1)t="🌌 أينشتاين قال الجاذبية بتجذب الأجسام، بس انتي جذبتي قلبي";
+if(gv==2)t="✨ نحنا بنقرأ أفكار بعض، من غير ما نتكلم";
+if(gv==3)t="💖 الجاذبية الحقيقية ما العطور المصنعة، الجاذبية في نقاء الإنسان";
+if(gv==4)t="🌹 وأنا أعشق رائحة بشرتك الطبيعية، دي أنوثتك الحقيقية يا إيمان";
+if(gv>=5){t="🪐 لو أينشتاين شافك، كان كتب قانون جديد اسمو جاذبية إيمان 💖";gv=0;}
+document.getElementById("grav").innerText=t;}
+</script></body></html><div style="background:#fff3cd;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🇬🇧 English Time</h1>
+<p style="font-size:20px;line-height:2;font-weight:bold">إيمان بتحب الإنجليزي وتهاظر بيهو 😂<br>دوسي وشوفي</p>
+<p id="eng" style="font-size:22px;line-height:2;font-weight:bold;direction:ltr">Click here, Iman!</p>
+<div onclick="engFn()" style="font-size:90px;cursor:pointer">😂</div>
+</div>
+<script>
+var en=0;function engFn(){en=en+1;var t="";
+if(en==1)t="You are my gravity, Iman 🪐💖";
+if(en==2)t="No perfume, just you 🌹✨";
+if(en==3)t="Your laugh is my favorite song 😂💖";
+if(en>=4){t="I love you, my English teacher 🙈💖";en=0;}
+document.getElementById("eng").innerText=t;}
+</script></body></html><div style="background:#ffe5ec;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>🇫🇷 كلمات فرنسية وغزل</h1>
+<p style="font-size:20px;line-height:2;font-weight:bold">لإيمان المثقفة، ذوقها راقي ويشبه الكلمات دي 🌹<br>دوسي الوردة</p>
+<p id="fr" style="font-size:22px;line-height:2;font-weight:bold">Clique ici, Iman!</p>
+<div onclick="frFn()" style="font-size:90px;cursor:pointer">🌹</div>
+</div>
+<script>
+var frn=0;function frFn(){frn=frn+1;var t="";
+if(frn==1)t="Bonsoir 🌙 مساء الخير يا إيمان، مساك نور";
+if(frn==2)t="Bonjour ☀️ صباح الخير، صباحك ورد";
+if(frn==3)t="Merci 💖 شكراً لوجودك في يومي";
+if(frn==4)t="Culture 📚 ثقافة، وانتي عنوانها يا إيمان";
+if(frn==5)t="Élégance ✨ أناقة، بتشبه ذوقك الراقي";
+if(frn==6)t="Fleur 🌹 وردة، بس انتي أجمل وردة";
+if(frn==7)t="Soleil ☀️ شمس، وضحكتك شمس تانية";
+if(frn==8)t="Lune 🌙 قمر، وانتي قمر السامراب";
+if(frn==9)t="Étoile ✨ نجمة، مكانك فوق دايماً";
+if(frn==10)t="Poésie 📖 شعر، وكلامك شعر من غير وزن";
+if(frn==11)t="Musique 🎵 موسيقى، وصوتك أحلى لحن";
+if(frn>=12){t="Tu mérites le meilleur 💖 انتي تستحقي الأجمل دايماً";frn=0;}
+document.getElementById("fr").innerText=t;}
+</script></body></html><div style="background:#fff8e7;border:3px solid #d4af37;border-radius:25px;padding:25px;margin-top:15px;text-align:center">
+<h1>📜 قصيدة لإيمان</h1>
+<p style="font-size:22px;line-height:2.2;font-weight:bold">
+يَا إِيمَانُ يَا بَلْسَمَ الأَرْوَاحِ فِي زَمَنٍ<br>
+تَعِبَتْ بِهِ الأَيَّامُ مِنْ ثِقَلِ الكَدَرْ<br>
+إِنْ كَانَ فِي الأَدْوِيَةِ شِفَاءُ جِرَاحِنَا<br>
+فَحُضُورُكِ الهَادِئُ شِفَاءٌ لِلْبَشَرْ<br>
+تَتَلَاقَى أَفْكَارِي مَعَكِ بِصَمْتِنَا<br>
+كَأَنَّنَا نَحْكِي بِإِيحَاءِ النَّظَرْ
+</p>
+<p style="font-size:18px">✍️ من عبدالقادر</p>
+</div></body></html><div style="background:#f1faee;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>📚 مكتبة فلسفة</h1>
+<p id="story" style="font-size:20px;line-height:2;font-weight:bold">مساء الخير يا دكتورة.. الصيدلية دي مليانة أدوية، لكن كل ما أجي هنا بحس أنا في مكتبة فلسفة مش صيدلية</p>
+<button style="width:100%;padding:14px;border:0;border-radius:20px;background:#457b9d;color:#fff;font-weight:bold" onclick="storyFn()">▶️ كملي يا إيمان</button>
+</div>
+<script>
+var s=0;function storyFn(){s=s+1;var t="";
+if(s==1)t="هي تبتسم: مكتبة فلسفة عديل؟ كيف يعني؟ أنا شايفة روشتات وعلاجات بس 😊";
+if(s==2)t="هو: الأدوية بتعالج الجسم، بس الكلام والونسة السمحة بتعالج الروح والعقل. كأننا بنقرا من نفس الكتاب، وبنفهم المعنى قبل ما الجملة تخلص 📖";
+if(s==3)t="هي: فعلاً.. نادر ما يلقى الواحد زول يفهمو من غير ما يبرر كل كلمة. طريقة تفكيرك وثقافتك قريبة من الحاجات البؤمن بيها 💖";
+if(s==4)t="هو: الأرواح بتتآلف لما تتشابه في الفهم والإحساس.. والأجمل إنو التفاهم ده يكون في النور، وبوضوح يريّح الكل ✨";
+if(s==5)t="هي تبتسم بهدوء: صح كلامك.. الوضوح والراحة النفسية هم الأساس في أي حاجة 🌹";
+if(s>=6){t="يدخل زبون، فيتراجع خطوة بابتسامة مهذبة ليفسح المجال لعملها، وتبقى في المكان طاقة من الهدوء والانسجام الفكري 💖";s=0;}
+document.getElementById("story").innerText=t;}
+</script></body></html><div style="background:#fefae0;border:3px solid #bc6c25;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>📚 رواية</h1>
+<h2>مكتبة فلسفة في صيدلية موريشيوس</h2>
+<p style="font-size:18px">✍️ تأليف: عبدالقادر | بطولة: إيمان بنت الصادق</p>
+<p id="novel" style="font-size:20px;line-height:2;font-weight:bold">اختاري فصل يا إيمان</p>
+<button style="width:100%;padding:13px;margin:5px 0;border:0;border-radius:20px;background:#bc6c25;color:#fff;font-weight:bold" onclick="novelFn(1)">الفصل الأول: مساء الخير يا دكتورة</button>
+<button style="width:100%;padding:13px;margin:5px 0;border:0;border-radius:20px;background:#dda15e;color:#fff;font-weight:bold" onclick="novelFn(2)">الفصل الثاني: بعد الزبون يمشي</button>
+<button style="width:100%;padding:13px;margin:5px 0;border:0;border-radius:20px;background:#606c38;color:#fff;font-weight:bold" onclick="novelFn(3)">الفصل الثالث: إنجليزي وفرنساوي وضحك</button>
+<button style="width:100%;padding:13px;margin:5px 0;border:0;border-radius:20px;background:#283618;color:#fff;font-weight:bold" onclick="novelFn(4)">الفصل الرابع: جاذبية أينشتاين</button>
+<button style="width:100%;padding:13px;margin:5px 0;border:0;border-radius:20px;background:#9d0208;color:#fff;font-weight:bold" onclick="novelFn(5)">الفصل الخامس: بلسم الأرواح</button>
+</div>
+<script>
+function novelFn(n){var t="";
+if(n==1)t="📖 مساء الخير يا دكتورة.. الصيدلية مليانة أدوية، لكن بحس أنا في مكتبة فلسفة. كأننا بنقرا من نفس الكتاب، وبنفهم المعنى قبل ما الجملة تخلص.";
+if(n==2)t="📖 مشى الزبون، ورجعت الونسة بهدوء.. الوضوح والراحة النفسية هم الأساس.";
+if(n==3)t="😂 إيمان تهاظر بالإنجليزي، وتقول كلمات بالفرنساوي: Bonsoir يا عبدالقادر، وتضحك.";
+if(n==4)t="🪐 أينشتاين والجاذبية.. الجاذبية الحقيقية ما العطور المصنعة، الجاذبية في نقاء الإنسان.";
+if(n==5)t="📜 يا إيمان يا بلسم الأرواح في زمن، تعبت به الأيام من ثقل الكدر.. حضورك الهادئ شفاء للبشر.";
+document.getElementById("novel").innerText=t;}
+</script>
+</body></html><div style="background:#e0fbfc;border-radius:25px;padding:20px;margin-top:15px;text-align:center">
+<h1>💻 تحديث فوري</h1>
+<p style="font-size:20px;line-height:2;font-weight:bold">دكتورة إيمان، بصفتي مبرمجاً أؤكد لكِ أن كرمكِ بإعطائي من كورس علاجكِ الخاص أحدث "تحديثاً فورياً" لنظام سعادتي بدون أي أخطاء برمجية! ✅</p>
+<p id="upd" style="font-size:20px;line-height:2;font-weight:bold">دوسي التحديث يا إيمان</p>
+<div onclick="updFn()" style="font-size:90px;cursor:pointer">🔄</div>
+</div>
+<script>
+var up=0;function updFn(){up=up+1;var t="";
+if(up==1)t="⏳ جاري تثبيت السعادة... 50%";
+if(up==2)t="✅ تم التحديث بنجاح، نظام سعادتي شغال 100%";
+if(up>=3){t="🍰 والآن نحتاج جلسة صيانة وونسة في حلويات التركي بالدروشاب لنثبّت هذا التحديث 💖";up=0;}
+document.getElementById("upd").innerText=t;}
+</script>
